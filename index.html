@@ -1,0 +1,365 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px 'Helvetica Neue'; color: #155b23; -webkit-text-stroke: #155b23}
+    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px 'Helvetica Neue'; color: #061539; color: rgba(6, 21, 57, 0.7); -webkit-text-stroke: rgba(6, 21, 57, 0.7)}
+    span.s1 {font: 12.0px Helvetica; color: #000000; -webkit-text-stroke: 0px #000000}
+    span.s2 {font-kerning: none; color: rgba(6, 21, 57, 0.7); background-color: rgba(0, 0, 0, 0.039); -webkit-text-stroke: 0px rgba(6, 21, 57, 0.7)}
+    span.s3 {font-kerning: none; background-color: rgba(0, 0, 0, 0.039)}
+    span.s4 {font-kerning: none; color: #155b23; background-color: rgba(0, 0, 0, 0.039); -webkit-text-stroke: 0px #155b23}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="fr"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;EVP - Échange Vêtements Police&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- React &amp; Babel --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: 'Inter', sans-serif; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.no-scrollbar::-webkit-scrollbar { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-slate-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="app-root"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Script pour charger Firebase en tant que modules et les exposer globalement --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="module"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>import {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>getAuth, onAuthStateChanged, signOut, sendSignInLinkToEmail,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>isSignInWithEmailLink, signInWithEmailLink<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>import {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>getFirestore, collection, addDoc, onSnapshot, serverTimestamp<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- CONFIGURATION FIREBASE (À REMPLIR) ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const firebaseConfig = {</p>
+<p class="p3"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">apiKey: </span><span class="s3">"AIzaSyDX6l7wyEsAuCHHKJ6X8UZ9eZzmr0FsUfI"</span><span class="s2">,</span></p>
+<p class="p3"><span class="s2">  authDomain: </span><span class="s3">"evp-police.firebaseapp.com"</span><span class="s2">,</span></p>
+<p class="p4"><span class="s3">  projectId: </span><span class="s4">"evp-police"</span><span class="s3">,</span></p>
+<p class="p3"><span class="s2">  storageBucket: </span><span class="s3">"evp-police.firebasestorage.app"</span><span class="s2">,</span></p>
+<p class="p4"><span class="s3">  messagingSenderId: </span><span class="s4">"573065998710"</span><span class="s3">,</span></p>
+<p class="p3"><span class="s2">  appId: </span><span class="s3">"1:573065998710:web:4cc1b04ef4f4a4bafb8a57"</span><span class="s2">,</span></p>
+<p class="p4"><span class="s3">  measurementId: </span><span class="s4">"G-MY7RCCBPY6"</span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const app = initializeApp(firebaseConfig);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const auth = getAuth(app);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const db = getFirestore(app);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.FirebaseApp = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>auth,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>db,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>authUtils: { onAuthStateChanged, signOut, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>dbUtils: { collection, addDoc, onSnapshot, serverTimestamp }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="text/babel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- COMPOSANTS D'ICÔNES SVG ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const IconShield = () =&gt; &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"&gt;&lt;path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/&gt;&lt;/svg&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const IconPlus = () =&gt; &lt;svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"&gt;&lt;line x1="12" y1="5" x2="12" y2="19"/&gt;&lt;line x1="5" y1="12" x2="19" y2="12"/&gt;&lt;/svg&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const IconLogOut = () =&gt; &lt;svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"&gt;&lt;path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/&gt;&lt;polyline points="16 17 21 12 16 7"/&gt;&lt;line x1="21" y1="12" x2="9" y2="12"/&gt;&lt;/svg&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const IconMail = () =&gt; &lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"&gt;&lt;path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/&gt;&lt;polyline points="22,6 12,13 2,6"/&gt;&lt;/svg&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const IconLoader = () =&gt; &lt;svg className="animate-spin" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"&gt;&lt;line x1="12" y1="2" x2="12" y2="6"/&gt;&lt;line x1="12" y1="18" x2="12" y2="22"/&gt;&lt;line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/&gt;&lt;line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/&gt;&lt;line x1="2" y1="12" x2="6" y2="12"/&gt;&lt;line x1="18" y1="12" x2="22" y2="12"/&gt;&lt;line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/&gt;&lt;line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/&gt;&lt;/svg&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const IconArrowLeft = () =&gt; &lt;svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"&gt;&lt;line x1="19" y1="12" x2="5" y2="12"/&gt;&lt;polyline points="12 19 5 12 12 5"/&gt;&lt;/svg&gt;;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const appId = "evp-police-app";<span class="Apple-converted-space"> </span></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- COMPOSANTS UI ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const Button = ({ children, onClick, variant = 'primary', className = '', disabled = false, type = "button" }) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const variants = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>primary: 'bg-blue-800 hover:bg-blue-900 text-white shadow-md active:scale-95',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>secondary: 'bg-slate-100 hover:bg-slate-200 text-slate-800',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>outline: 'border-2 border-blue-800 text-blue-800 hover:bg-blue-50 active:scale-95'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>};</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">              </span>type={type} disabled={disabled} onClick={onClick}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">              </span>className={`px-6 py-2.5 rounded-xl font-bold transition-all flex items-center justify-center gap-2 disabled:opacity-50 ${variants[variant]} ${className}`}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>{children}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const Card = ({ children, className = "" }) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className={`bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden ${className}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{children}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- APPLICATION PRINCIPALE ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function App() {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [user, setUser] = React.useState(null);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [loading, setLoading] = React.useState(true);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [items, setItems] = React.useState([]);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [view, setView] = React.useState('browse');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [authStep, setAuthStep] = React.useState('login');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [email, setEmail] = React.useState('');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [authError, setAuthError] = React.useState('');</p>
+<p class="p2"><span class="Apple-converted-space">          </span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>// Formulaire de publication</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const [newListing, setNewListing] = React.useState({ title: '', size: '', location: '', category: 'Haut' });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const fb = React.useMemo(() =&gt; window.FirebaseApp || null, [window.FirebaseApp]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>React.useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!fb) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const { auth, authUtils } = fb;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const handleAuth = async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (authUtils.isSignInWithEmailLink(auth, window.location.href)) {</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>setAuthStep('verifying');</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>let emailForSignIn = window.localStorage.getItem('emailForSignIn');</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>if (!emailForSignIn) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>emailForSignIn = window.prompt("Veuillez confirmer votre email professionnel :");</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>if (emailForSignIn) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>await authUtils.signInWithEmailLink(auth, emailForSignIn, window.location.href);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>window.localStorage.removeItem('emailForSignIn');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>window.history.replaceState({}, document.title, window.location.pathname);</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setAuthError("Lien expiré ou invalide.");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setAuthStep('login');</p>
+<p class="p1"><span class="Apple-converted-space">              </span>} finally {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setLoading(false);</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>handleAuth();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const unsubscribe = authUtils.onAuthStateChanged(auth, (u) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>if (u &amp;&amp; !u.isAnonymous) setUser(u);</p>
+<p class="p1"><span class="Apple-converted-space">              </span>setLoading(false);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return () =&gt; unsubscribe();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}, [fb]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>React.useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!user || !fb) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const { db, dbUtils } = fb;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const q = dbUtils.collection(db, 'artifacts', appId, 'public', 'data', 'listings');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const unsubscribe = dbUtils.onSnapshot(q, (snapshot) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const docs = snapshot.docs.map(doc =&gt; ({ id: doc.id, ...doc.data() }));</p>
+<p class="p1"><span class="Apple-converted-space">              </span>setItems(docs.sort((a, b) =&gt; (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return () =&gt; unsubscribe();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}, [user, fb]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const handleLogin = async (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!fb) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!email.toLowerCase().endsWith('@interieur.gouv.fr')) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>setAuthError('Utilisez votre adresse @interieur.gouv.fr uniquement.');</p>
+<p class="p1"><span class="Apple-converted-space">              </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>setLoading(true);</p>
+<p class="p1"><span class="Apple-converted-space">              </span>await fb.authUtils.sendSignInLinkToEmail(fb.auth, email, {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>url: window.location.origin + window.location.pathname,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>handleCodeInApp: true<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">              </span>});</p>
+<p class="p1"><span class="Apple-converted-space">              </span>window.localStorage.setItem('emailForSignIn', email);</p>
+<p class="p1"><span class="Apple-converted-space">              </span>setAuthStep('sent');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>setAuthError("Erreur d'envoi. Vérifiez votre connexion.");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} finally {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>setLoading(false);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const handlePublish = async (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!fb || !user) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>setLoading(true);</p>
+<p class="p1"><span class="Apple-converted-space">              </span>await fb.dbUtils.addDoc(fb.dbUtils.collection(fb.db, 'artifacts', appId, 'public', 'data', 'listings'), {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>...newListing,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ownerEmail: user.email,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>createdAt: fb.dbUtils.serverTimestamp(),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>photoUrl: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&amp;fit=crop&amp;q=80&amp;w=400"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>});</p>
+<p class="p1"><span class="Apple-converted-space">              </span>setNewListing({ title: '', size: '', location: '', category: 'Haut' });</p>
+<p class="p1"><span class="Apple-converted-space">              </span>setView('browse');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>console.error(err);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} finally {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>setLoading(false);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (!fb || loading || authStep === 'verifying') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="min-h-screen flex flex-col items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;IconLoader /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p className="font-bold text-slate-500 mt-4 tracking-tight"&gt;Chargement du vestiaire...&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (!user) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="min-h-screen flex items-center justify-center p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;Card className="max-w-md w-full p-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="text-center mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="inline-flex p-4 bg-blue-50 text-blue-800 rounded-2xl mb-6"&gt;&lt;IconShield /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h1 className="text-4xl font-black text-slate-900 tracking-tighter"&gt;EVP&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p className="text-slate-500 font-medium"&gt;Bourse d'échange Police Nationale&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{authStep === 'login' ? (</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;form onSubmit={handleLogin} className="space-y-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div className="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label className="text-xs font-bold uppercase text-slate-400 ml-1"&gt;Email Professionnel&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                          </span>type="email" required placeholder="nom.prenom@interieur.gouv.fr"</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>className="w-full px-5 py-4 rounded-xl border-2 border-slate-100 bg-slate-50 outline-none focus:border-blue-800 focus:bg-white transition-all"</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>value={email} onChange={(e) =&gt; setEmail(e.target.value)}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>{authError &amp;&amp; &lt;p className="text-red-600 text-sm font-bold bg-red-50 p-3 rounded-lg border border-red-100"&gt;{authError}&lt;/p&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;Button type="submit" className="w-full py-4 text-lg"&gt;Recevoir mon lien magique&lt;/Button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;p className="text-[10px] text-center text-slate-400"&gt;Accès sécurisé réservé aux agents du Ministère de l'Intérieur.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>) : (</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="text-center space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="flex justify-center text-green-600 animate-bounce"&gt;&lt;IconMail /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 className="text-xl font-bold"&gt;Vérifiez vos emails&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p className="text-slate-500 leading-relaxed"&gt;Nous avons envoyé un lien de connexion à &lt;strong&gt;{email}&lt;/strong&gt;. Cliquez dessus pour accéder au service.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;Button variant="outline" onClick={() =&gt; setAuthStep('login')} className="w-full"&gt;Essayer un autre email&lt;/Button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/Card&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="min-h-screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">               </span>&lt;header className="bg-white/80 backdrop-blur-md border-b p-4 sticky top-0 z-30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="max-w-6xl mx-auto flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="flex items-center gap-2 font-black text-blue-800 text-2xl tracking-tighter cursor-pointer" onClick={() =&gt; setView('browse')}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;IconShield /&gt; EVP</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;Button onClick={() =&gt; setView('add')} className="py-2 px-4"&gt;&lt;IconPlus /&gt; &lt;span className="hidden sm:inline"&gt;Publier&lt;/span&gt;&lt;/Button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;button onClick={() =&gt; fb.authUtils.signOut(fb.auth)} className="p-2 text-slate-400 hover:text-red-500 transition-colors"&gt;&lt;IconLogOut /&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">               </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">               </span>&lt;main className="max-w-6xl mx-auto p-6 pb-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>{view === 'browse' ? (</p>
+<p class="p1"><span class="Apple-converted-space">                   </span>&lt;div className="space-y-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div className="flex justify-between items-end"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h2 className="text-3xl font-black text-slate-900 tracking-tight"&gt;Le Vestiaire&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p className="text-slate-500"&gt;{items.length} articles disponibles pour échange&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                     </span></p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                       </span>{items.length === 0 ? (</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;div className="col-span-full text-center py-32 bg-white rounded-3xl border-2 border-dashed border-slate-200 text-slate-400 font-medium"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Aucun équipement en ligne. Soyez le premier à publier !</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                       </span>) : (</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>items.map(item =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                           </span>&lt;Card key={item.id} className="group hover:shadow-xl transition-all duration-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;div className="aspect-[4/3] bg-slate-100 overflow-hidden relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;img src={item.photoUrl} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={item.title} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="absolute top-3 left-3 flex gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span className="px-3 py-1 bg-white/90 backdrop-blur shadow-sm rounded-full text-[10px] font-black uppercase text-blue-800 tracking-wider"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>Taille {item.size}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;div className="p-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                               </span>&lt;div className="flex justify-between items-start mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;h3 className="font-bold text-xl text-slate-900 leading-tight"&gt;{item.title}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                               </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                               </span>&lt;p className="text-slate-500 text-sm flex items-center gap-1 mb-6 font-medium"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"&gt;&lt;path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/&gt;&lt;circle cx="12" cy="10" r="3"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>{item.location}</p>
+<p class="p1"><span class="Apple-converted-space">                               </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                               </span>&lt;Button variant="outline" className="w-full py-3" onClick={() =&gt; window.location.href=`mailto:${item.ownerEmail}?subject=EVP: Intéressé par votre ${item.title}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                 </span>Demander l'article</p>
+<p class="p1"><span class="Apple-converted-space">                               </span>&lt;/Button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                           </span>&lt;/Card&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>))</p>
+<p class="p1"><span class="Apple-converted-space">                       </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                   </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>) : (</p>
+<p class="p1"><span class="Apple-converted-space">                   </span>&lt;div className="max-w-2xl mx-auto pt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;button onClick={() =&gt; setView('browse')} className="flex items-center gap-2 text-slate-400 hover:text-slate-900 font-bold mb-8 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;IconArrowLeft /&gt; Retour au vestiaire</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;Card className="p-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 className="text-3xl font-black mb-8 tracking-tight"&gt;Déposer une annonce&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;form onSubmit={handlePublish} className="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;label className="text-xs font-black uppercase text-slate-400 ml-1"&gt;Désignation de l'article&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>required placeholder="ex: Parka de service, Pantalon FDO..."</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>className="w-full px-5 py-4 rounded-xl border-2 border-slate-100 bg-slate-50 outline-none focus:border-blue-800 focus:bg-white transition-all"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>value={newListing.title} onChange={e =&gt; setNewListing({...newListing, title: e.target.value})}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="grid grid-cols-2 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;label className="text-xs font-black uppercase text-slate-400 ml-1"&gt;Taille&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;input<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>required placeholder="ex: L, 42, 44..."</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>className="w-full px-5 py-4 rounded-xl border-2 border-slate-100 bg-slate-50 outline-none focus:border-blue-800 focus:bg-white transition-all"</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>value={newListing.size} onChange={e =&gt; setNewListing({...newListing, size: e.target.value})}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;label className="text-xs font-black uppercase text-slate-400 ml-1"&gt;Localisation&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;input<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>required placeholder="ex: Paris, CRS 43..."</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>className="w-full px-5 py-4 rounded-xl border-2 border-slate-100 bg-slate-50 outline-none focus:border-blue-800 focus:bg-white transition-all"</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>value={newListing.location} onChange={e =&gt; setNewListing({...newListing, location: e.target.value})}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;Button type="submit" className="w-full py-5 text-lg mt-4"&gt;Mettre en ligne gratuitement&lt;/Button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/Card&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                   </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">               </span>&lt;/main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const root = ReactDOM.createRoot(document.getElementById('app-root'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>root.render(&lt;App /&gt;);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
